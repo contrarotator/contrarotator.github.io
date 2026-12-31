@@ -1,7 +1,7 @@
 {
     "data_version_integer":1,
     "file_nodes_textlist":["fan", "controller"],
-    fan:{
+    "fan":{
         "node_id_integer":101,
         "node_name_text":"Underfloor Fan",
         "node_location_text":"East wall aboveground",
@@ -14,8 +14,8 @@
         "exhaust_pressure_mmH2O":9,
         "inlet_pressure_mmH2O":0,
         "alarms_integerlist":[9234,9678,9012,9456],
-      }
-      controller:{
+      },
+      "controller":{
         "node_id_integer":100,
         "node_name_text":"Underfloor Fan Controller",
         "node_location_text":"East wall aboveground",
