@@ -5,6 +5,7 @@
         "node_id_integer":101,
         "node_name_text":"Underfloor Fan",
         "node_location_text":"East wall aboveground",
+        "parent_node_integer":100,
         "node_state_integer":3
         "fan_speed_rpm":990,
         "fan_drive_unsignedbyte":55,
