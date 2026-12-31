@@ -1,0 +1,28 @@
+{
+    "data_version_integer":1,
+    "file_nodes_textlist":["fan", "controller"],
+    fan:{
+        "node_id_integer":101,
+        "node_name_text":"Underfloor Fan",
+        "node_location_text":"East wall aboveground",
+        "node_state_integer":3
+        "fan_speed_rpm":990,
+        "fan_drive_unsignedbyte":55,
+        "ambient_temp_C":23.30,
+        "airflow_m3minute":62,
+        "exhaust_pressure_mmH2O":9,
+        "inlet_pressure_mmH2O":0,
+        "alarms_integerlist":[9234,9678,9012,9456],
+      }
+      controller:{
+        "node_id_integer":100,
+        "node_name_text":"Underfloor Fan Controller",
+        "node_location_text":"East wall aboveground",
+        "sw_build_integer":11,
+        "node_state_integer":4,
+        "raw_DC_volt":12.56,
+        "ambient_temp_C":23.30,
+        "uptime_hours":399,
+        "alarms_integerlist":[8345,8678,8012,8456],
+      }
+}
