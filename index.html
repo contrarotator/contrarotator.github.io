@@ -1,0 +1,264 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/lib/w3.css">
+
+<style>
+.idtrk    { fill:black;  font-size:10; visibility:visible; }
+.idpnt    { fill:blue;   font-size:10; visibility:visible; }
+.iddet    { fill:green;  font-size:10; visibility:visible; }
+.idsig    { fill:tomato; font-size:10; visibility:hidden; }
+.idnod    { fill:darkblue; font-size:10; visibility:visible; }
+.idtst    { fill:black;                visibility:visible; }
+.idrun    { fill:darkviolet;           visibility:visible; }
+.idctl    { fill:black;  stroke           visibility:visible; }
+.track    { fill:none;             stroke:black;            stroke-width:3  }
+.control  { fill:rgb(224,224,224); stroke:green;            stroke-width:3  } 
+.signal   { fill:rgb(224,224,224); stroke:tomato;           stroke-width:3  ; visibility:hidden;} 
+.pntarm   {                        stroke:black;            stroke-width:1  } 
+.lscliff  { fill:brown;            stroke:brown;            stroke-width:6; } 
+/* .lscliff  {                        stroke:brown;            stroke-width:4; stroke-dasharray: 2 2; } */
+
+</style>
+
+
+<title> Contra Rotator </title>
+</head>
+<!-- <body onload="on_load()"> -->
+<body>
+<div id="id_body-container" class="w3-container w3-margin">
+  <div class="w3-panel w3-margin w3-pale-blue"><h1>Contra Rotator</h1></div>
+  <!-- 
+  <div class="w3-row w3-margin" style="margin:auto;text-align:center;">
+
+    <a id="id_data1"  style="background-color:tomato"       class="w3-btn w3-border w3-border-red w3-round-xxlarge" href="http://192.168.0.110/:557:313" target="_blank" >Raw Data</a>
+    <a id="id_data2"  style="background-color:tomato"       class="w3-btn w3-border w3-border-red w3-round-xxlarge" href="http://192.168.0.110/:557:311" target="_blank" >Log Text</a>
+    <a id="id_data3"  style="background-color:tomato"       class="w3-btn w3-border w3-border-red w3-round-xxlarge" href="http://192.168.0.110/:557:314" target="_blank" >Labels</a>
+  </div>
+  <div id="id_labelwindow" class="w3-row w3-margin" style="margin:auto;text-align:center;display:block" >
+    <a id="id_labeltext" > Configuration will load at first refresh </a>
+  </div>
+  -->
+  <div id="id_svg_container" class="w3-row w3-margin" style="display:block;">
+  <svg id="id_box" viewBox="0 0 1000 300" >
+  <rect x="0" y="0" width="1000" height="300" style="fill:lightgray" />
+
+  <!-- controls -->
+  <circle id="id_c99" cx="500"  cy="040" r="10" style="fill:tomato" />
+  <text                x="515"   y="045"        class="idctl" >Alarm</text>
+  
+      <path d="
+        M 300  60
+        L 700  60
+        L 700 120
+        L 300 120
+        L 300  60"
+        style="fill:none; stroke:black; stroke-width:3"
+    />
+  <text                x="450"   y="090"        class="idctl" >LCD Display</text>
+  
+  <circle id="id_d98" cx="400"  cy="160" r="10" class="control" style="stroke:black" />
+  <text                x="415"   y="165"        class="idctl" >Parameter</text>
+  <circle id="id_d98" cx="600"  cy="160" r="10" class="control" style="stroke:black" />
+  <text                x="615"   y="165"        class="idctl" >Value</text>
+
+  <circle id="id_d98" cx="250"  cy="210" r="10" class="control" style="stroke:gray"  />
+  <circle id="id_d98" cx="500"  cy="210" r="10" class="control" style="stroke:yellow"/>
+  <circle id="id_d98" cx="750"  cy="210" r="10" class="control" style="stroke:gray"  />
+
+  <circle id="id_d98" cx="250"  cy="260" r="10" class="control" style="stroke:tomato"/>
+  <text                x="265"   y="265"        class="idctl" >A</text>
+  <circle id="id_d98" cx="500"  cy="260" r="10" class="control" style="stroke:green" />
+  <text                x="515"   y="265"        class="idctl" >B</text>
+  <circle id="id_d98" cx="750"  cy="260" r="10" class="control" style="stroke:blue"  />
+  <text                x="765"   y="265"        class="idctl" >C</text>
+
+  <!-- signals -->
+
+  <circle id="id_s22" cx="140"  cy="080" r="10" class="signal" />
+  <text                x="135"   y="065"        class="idsig" >s22</text>
+  <circle id="id_s23" cx="490"  cy="080" r="10" class="signal" />
+  <text                x="485"   y="065"        class="idsig" >s23</text>
+  <circle id="id_s24" cx="610"  cy="080" r="10" class="signal" />
+  <text                x="605"   y="065"        class="idsig" >s24</text>
+  <circle id="id_s25" cx="865"  cy="080" r="10" class="signal" />
+  <text                x="860"   y="065"        class="idsig" >s25</text>
+  <circle id="id_s26" cx="490"  cy="165" r="10" class="signal" />
+  <text                x="505"   y="170"        class="idsig" >s26</text>
+  <circle id="id_s27" cx="610"  cy="130" r="10" class="signal" />
+  <text                x="565"   y="135"        class="idsig" >s27</text>
+  <circle id="id_s25" cx="140"  cy="215" r="10" class="signal" />
+  <text                x="135"   y="240"        class="idsig" >s28</text>
+  <circle id="id_s28" cx="390"  cy="215" r="10" class="signal" />
+  <text                x="385"   y="240"        class="idsig" >s29</text>
+  <circle id="id_s26" cx="610"  cy="215" r="10" class="signal" />
+  <text                x="605"   y="240"        class="idsig" >s30</text>
+  <circle id="id_s27" cx="865"  cy="215" r="10" class="signal" />
+  <text                x="860"   y="240"        class="idsig" >s31</text>
+
+   
+  <!--
+  <circle id="id_s28" cx="025"  cy="040" r="10" class="signal" />
+  <text                x="040"   y="045"        class="idsig" >s28-30</text>
+  <circle id="id_s31" cx="025"  cy="150" r="10" class="signal" />
+  <text                x="040"   y="155"        class="idsig" >s31-33</text>
+  <circle id="id_s34" cx="025"  cy="260" r="10" class="signal" />
+  <text                x="040"   y="265"        class="idsig" >s34-36</text>
+  <circle id="id_s37" cx="975"  cy="040" r="10" class="signal" />
+  <text                x="905"   y="045"        class="idsig" >s37-39</text>
+  <circle id="id_s40" cx="975"  cy="150" r="10" class="signal" />
+  <text                x="905"   y="155"        class="idsig" >s40-42</text>
+  <circle id="id_s43" cx="975"  cy="260" r="10" class="signal" />
+  <text                x="905"   y="265"        class="idsig" >s43-45</text>
+  -->  
+  </svg>
+  
+  </div> <!-- id_svg_container -->
+ 
+ <div id="id_howto_window" class="w3-row w3-margin" style="margin:auto;text-align:left;display:block;"> 
+<!--    <div id="id_howto_window" class="w3-row w3-margin" style="margin:auto;text-align:left;display:block;">  -->
+
+        <h4>
+            How To Operate
+        </h4>
+        <p>
+            Plug the controller into the layout and power on.
+            If the three controls (lower row of pots) are not at zero, the top line of the display will read <b>set all to zero</b>.
+            Set all the controls to zero (centred) and the top line will change to the selected drive state, usually <b>drive on</b>.
+        </p>
+        <p>
+            Place a locomotive or powered unit on the track and adjust the control knob for that track.  The locomotive should start to move.
+        </p>
+        <p>
+            If the speed setting for a track is adjusted so that it passes through zero, the knob must be set at zero for 1s before power will be applied and the Zero Hold LED will be illuminated.
+            This is to prevent locos inadvertently being reversed when slowing to a stop, or having opposite power applied while still moving.
+        </p>
+        <p>
+            When the trains are running in Timer mode, the time remaining (on or off) will be displayed on the LCD.
+              Pressing the Value button will jump the timer forward to the next step.
+        </p>
+        <h4>
+            IR Remote
+        </h4>
+        <p>
+            The IR remote can be used to adjust power. 
+            Button <b>1</b> increases the power to track A, <b>3</b> increases it in the other direction, <b>2</b> sets it to zero.
+            Buttons 4,5,6 and 7,8,9 control tracks B,C similarly.
+        </p>
+        <p>
+            <b>Top Menu</b> pauses running and <b>Menu</b> resumes running.
+        </p>
+        <h4>
+           Parameter settings
+        </h4>
+        <p>
+             Select a parameter to view or adjust by rotating the <b>Parameter</b> knob (top left rotary control).
+             When the desired parameter is displayed on the top line of the LCD, use the <b>Value</b> knob (top left rotary control) 
+             to view the values.  Set a value by pressing the Value knob briefly.  It will click and the set value will be displayed.
+
+             <br><br>If the knobs are untouched for 5s, the display will revert to its operating layout.
+             
+        </p> 
+
+       <table align=center border=1 width="70%" >
+           <tr><th width = "20%">Parameter</th><th width = "20%" >Value(s)</th><th>Effect</th>
+           <tr><td rowspan=4 >Startup Mode</td>     </tr>
+           <tr>                                     <td> Wait </td>        <td> Wait for operator to change mode </td> </tr>
+           <tr>                                     <td> Drive </td>       <td> Power to track </td> </tr> 
+           <tr>                                     <td> Timer </td>       <td> Run trains on timer </td> </tr> 
+           <tr><td rowspan=6 >Run Mode</td>     </tr>
+           <tr>                                     <td> Wait </td>        <td rowspan = 5> Used when startup mode is Wait, user can select next mode </td> </tr>
+           <tr>                                     <td> Drive </td>      
+           <tr>                                     <td> Test Panel </td>
+           <tr>                                     <td> Test Alarm </td>
+           <tr>                                     <td> Timer </td>
+           <tr><td rowspan=7 >Drive Mode</td>                     </tr>
+           <tr>                                     <td> Null </td>        <td>No power to track</td></tr>
+           <tr>                                     <td> Passthrough </td> <td>Control knob value drives output directly with no feedback</td> </tr>
+           <tr>                                     <td> Voltage </td>     <td>Control knob sets constant voltage</td> </tr>
+           <tr>                                     <td> Current </td>     <td>Control knob sets constant current</td></tr>
+           <tr>                                     <td> BackEMF </td>     <td>Control knob sets speed, controlled by back EMF of motor</td></tr>
+           <tr>                                     <td> Triangle </td>    <td>Triangle wave for testing</td></tr>
+           <tr><td rowspan=3 > Serial Log Output</td>   </tr>
+           <tr>                                     <td> Log Off </td>     <td>Log events are not sent unless there is a software error</td> </tr>
+           <tr>                                     <td> Log On </td>      <td>Events are logged to serial output</td> </tr>
+           <tr><td rowspan=3 > Serial CSV Output</td>   </tr>
+           <tr>                                     <td> CSV On </td>      <td>Telemetry data is sent to serial output as CSV.
+                                                                               Non-telemetry log events (if sent) will be formatted to be CSV-friendly. </td> </tr>
+           <tr>                                     <td> CSV Off </td>      <td>No telemetry output</td> </tr>
+           <tr><td rowspan=3 > Display Mode</td>   </tr>
+           <tr>                                     <td> Display Off </td>  <td>What to show on top line </td> </tr>
+           <tr>                                     <td> Display Auto </td> <td>Auto</td> </tr>
+            <tr><td rowspan=3 > Launch Mode</td>   </tr>
+           <tr>                                     <td>   Slow </td>  <td>When in timer mode, apply & remove power slowly </td> </tr>
+           <tr>                                     <td>   Fast </td> <td>When in timer mode, apply & remove power directly</td> </tr> 
+           <tr><td rowspan=4 > Timer Mode</td>   </tr>
+           <tr>                                     <td>Continuous</td>  <td>Off </td> </tr>
+           <tr>                                     <td>Together</td>     <td>When in timer mode, run all tracks simultaneously</td> </tr> 
+           <tr>                                     <td>Alternate</td>  <td>When in timer mode, run tracks sequentially, one each time trigger</td> </tr> 
+           <tr><td rowspan=4 > Timer Wait</td>   </tr>
+           <tr>                                     <td> Long </td>  <td>60 minutes </td> </tr>
+           <tr>                                     <td> Short  </td> <td>5 minutes</td> </tr> 
+           <tr>                                     <td> Quarter  </td> <td>15 minutes</td> </tr> 
+          <tr> <td rowspan=3 >Track Direction</td> </tr>
+           <tr>                                     <td>Up</td> <td rowspan = 2 >Adjust train travel direction (polarity of track power) for positive direction of pot rotation</td></tr>
+           <tr>                                     <td>Down</td> </tr>
+           <tr>                <td>Alarms</td>      <td>Display alarms</td>   <td>Value control cycles through the last 32 alarms.  LCD displays alarm sequence number, alarm event.
+                                                                                 An alarm cannot be set or cleared by the user, the value button has no effect.  </td></tr>
+       </table>        
+        
+       <h4>
+           Alarms
+       </h4>
+       <p>
+            Certain events and conditions will trigger an alarm which is notified on the top line of the LCD, and the Alarm LED will illuminate.
+            If the text ends in 'clear' or 'clr' then the alarm has been cleared, that is, the condition no longer exists, and the Alarm LED will be extinguished.
+            Some alarms require a response, some are just information.
+       </p>
+       <table align=center border=1 >
+           <tr><td> Alarm          </td><td> Meaning </td></tr>
+           <tr><td> pot over       </td><td> in Test Alarm mode, the control has been moved to positive</td></tr>
+           <tr><td> pot under      </td><td> in Test Alarm mode, the control has been moved to negative</td></tr>
+           <tr><td> shunt overtemp </td><td> the track series shunt resistor is dissipating more than 2W</td></tr>
+           <tr><td> bjt overtemp   </td><td> the controller transistor is dissipating more than 8W</td></tr>
+           <tr><td> 12V            </td><td> the track voltage has reached 12V</td></tr>
+           <tr><td> Short          </td><td> the track is showing low resistance, maybe a short</td></tr>
+           <tr><td> Open           </td><td> the track is showing high resistance, maybe no loco or an open circuit</td></tr>
+           <tr><td> Stalled        </td><td> the train has stalled or did not start</td></tr>
+           <tr><td> A Zero Hold    </td><td rowspan=3> the throttle has passed through zero (knob at top centre) but did not stop at zero.<BR>Power has been kept at zero.<BR>Track power can rise above zero after it has been at zero for > 1s.</td></tr>
+           <tr><td> B Zero Hold    </td> </tr>
+           <tr><td> C Zero Hold    </td> </tr>
+       </table>
+        <h4>
+            Software Fault Indication
+        </h4>
+        <p>
+            If the display shows <b>SWfault</b> and a number, this means the node has detected a software fault.<br>
+            If this happens:
+            <ul>
+                <li>Leave the power switched on;
+                <li>Record the numeric code and report it;
+                <li>Turn power off for ten seconds, then on again, and observe whether the fault recurs.<br>
+                Report this also.
+            </ul>
+            If the fault does not recur then it is safe to continue operating the layout.
+        </p>
+         <h4>
+            Connections
+        </h4>
+        <p>
+            Power is supplied through the 2.5mm jack at the top.<br>
+            The tracks are connected through the octal valve socket.<br>
+            Pins 1,2  supply track A<br>
+            Pins 3,4  supply track B<br>
+            Pins 5,6  supply track A<br>
+            Pins 7,8 are not connected.
+        </p>
+
+ </div> <!-- div_howto-container -->
+
+ <p> - .... .   . -. -.. <BR><BR></p>
+</div> <!-- id_body-container -->
+</body>
+</html>
